@@ -19,7 +19,26 @@ idea ─► script (formula) ─► story.json ─► voices (Kokoro / Chatterbo
   publishing pack, platform policies, known limitations.
 - `scripts/workspace/`: the pipeline itself and one complete example story (`stories/lunch`).
 
-## Quick start
+## Install the skill
+
+One command, for any agent that supports Agent Skills (Claude Code, Cursor, Codex and others):
+```
+npx skills add ctimu404/roblox-style-story-shorts
+```
+
+Claude Code without npx (personal skills folder):
+```
+git clone https://github.com/ctimu404/roblox-style-story-shorts ~/.claude/skills/roblox-style-story-shorts
+```
+
+Claude apps (claude.ai, desktop): download
+[the repo as a zip](https://github.com/ctimu404/roblox-style-story-shorts/archive/refs/heads/main.zip) and upload it
+in Settings under Skills.
+
+Update later with `npx skills update` or `git pull` in the skill folder. Then ask your agent something like
+*"Make a Roblox-style story short about a lunch-money mix-up"*.
+
+## Quick start (render pipeline)
 See [`references/setup.md`](references/setup.md). In short: Blender + Node + ffmpeg + Chrome, `npm i` three.js and
 Remotion, a Kokoro venv, then:
 ```

@@ -1,0 +1,20 @@
+{
+  "default": {
+    "engine": "kokoro",
+    "name": "am_adam",
+    "speed": 1.0,
+    "tempo": 1.0,
+    "pitch_factor": 1.0,
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "mia": {
+    "engine": "kokoro",
+    "name": "af_heart",
+    "speed": 1.2,
+    "tempo": 1.0,
+    "pitch_factor": 1.0,
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  }
+}

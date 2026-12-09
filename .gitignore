@@ -1,0 +1,27 @@
+# generated per story
+scripts/workspace/stories/*/frames/
+scripts/workspace/stories/*/cb/
+scripts/workspace/stories/*/sfx/
+scripts/workspace/stories/*/story.js
+scripts/workspace/stories/*/timeline.json
+scripts/workspace/stories/*/*.glb
+scripts/workspace/stories/*/*.blend*
+scripts/workspace/stories/*/*.wav
+scripts/workspace/stories/*/*.mp3
+scripts/workspace/stories/*/*.png
+scripts/workspace/stories/*/*_log.txt
+scripts/workspace/stories/*/kokoro_*.json
+scripts/workspace/stories/_clean_*/
+scripts/workspace/renders/
+scripts/workspace/threejs/
+scripts/workspace/tools/*/venv/
+scripts/workspace/remotion/node_modules/
+scripts/workspace/remotion/out/
+scripts/workspace/remotion/public/
+scripts/workspace/remotion/props_*.json
+# Roblox's own rig: export it yourself, never commit it
+*.gltf
+*.rbxm
+# secrets
+*token*.txt
+.env

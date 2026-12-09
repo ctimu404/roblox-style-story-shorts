@@ -1,0 +1,481 @@
+{
+ "hero": {
+  "skin": "f0bf93",
+  "shirt": "1f3f78",
+  "pants": "4a5566",
+  "shoe": "2c2622",
+  "hair": "4a2a18",
+  "style": "tousled",
+  "extra": "",
+  "shirt_tex": "stripe",
+  "outfit": [
+   [
+    "apron",
+    "7a5236"
+   ]
+  ]
+ },
+ "girl": {
+  "skin": "f3c7a0",
+  "shirt": "7b3fa8",
+  "pants": "2d2b3a",
+  "shoe": "2b2230",
+  "hair": "d8641f",
+  "style": "long",
+  "extra": "",
+  "outfit": [
+   [
+    "scarf",
+    "f2c14e"
+   ],
+   [
+    "boots",
+    "3a2a24"
+   ]
+  ]
+ },
+ "p1": {
+  "skin": "dca57a",
+  "shirt": "8c3a32",
+  "pants": "4b4038",
+  "shoe": "2a2320",
+  "hair": "1c1512",
+  "style": "sidepart",
+  "extra": "vest",
+  "shirt_tex": "plaid",
+  "outfit": [
+   [
+    "boots",
+    "3a2a24"
+   ]
+  ]
+ },
+ "p2": {
+  "skin": "f5cfae",
+  "shirt": "2f7a5a",
+  "pants": "35404f",
+  "shoe": "33282a",
+  "hair": "e2b24a",
+  "style": "bun",
+  "extra": "dress",
+  "outfit": [
+   [
+    "scarf",
+    "f4a8c0"
+   ]
+  ]
+ },
+ "p3": {
+  "skin": "9a6a48",
+  "shirt": "c98a2e",
+  "pants": "3b3b46",
+  "shoe": "24201f",
+  "hair": "120d0a",
+  "style": "afro",
+  "extra": "",
+  "outfit": [
+   [
+    "jacket",
+    "3a5a8a"
+   ]
+  ]
+ },
+ "p4": {
+  "skin": "eec19c",
+  "shirt": "8a8f99",
+  "pants": "4a3a30",
+  "shoe": "241c1a",
+  "hair": "7c4a2a",
+  "style": "bob",
+  "extra": "dress",
+  "outfit": [
+   [
+    "cape",
+    "7a1f2b"
+   ]
+  ]
+ },
+ "man": {
+  "skin": "d8c6c2",
+  "shirt": "23253c",
+  "pants": "17181f",
+  "shoe": "0d0d11",
+  "hair": "e4e8f2",
+  "style": "long",
+  "extra": "coat",
+  "accessory": "tophat"
+ },
+ "q1": {
+  "skin": "e8b48c",
+  "shirt": "b04a3a",
+  "pants": "3a4a5e",
+  "shoe": "2a2320",
+  "hair": "8a3b1e",
+  "style": "ponytail",
+  "extra": "",
+  "shirt_tex": "plaid",
+  "outfit": [
+   [
+    "backpack",
+    "c9822e"
+   ]
+  ]
+ },
+ "q2": {
+  "skin": "c58b64",
+  "shirt": "2a2a30",
+  "pants": "3b3b46",
+  "shoe": "c9c9c9",
+  "hair": "2fa88f",
+  "style": "mohawk",
+  "extra": "",
+  "outfit": [
+   [
+    "jacket",
+    "1a1a1a"
+   ],
+   [
+    "boots",
+    "111111"
+   ]
+  ]
+ },
+ "q3": {
+  "skin": "7a513a",
+  "shirt": "d9a03a",
+  "pants": "2d3a4a",
+  "shoe": "2a2320",
+  "hair": "1a120e",
+  "style": "curly",
+  "extra": "",
+  "outfit": [
+   [
+    "overalls",
+    "3d5a80"
+   ]
+  ]
+ },
+ "q4": {
+  "skin": "f2c9a5",
+  "shirt": "3f8f6a",
+  "pants": "4a4a52",
+  "shoe": "2c2622",
+  "hair": "e8cf6a",
+  "style": "buzz",
+  "extra": "",
+  "outfit": [
+   [
+    "hoodie",
+    "3f8f6a"
+   ]
+  ]
+ },
+ "q5": {
+  "skin": "a0714f",
+  "shirt": "5a4aa8",
+  "pants": "2a2a3a",
+  "shoe": "2a2230",
+  "hair": "15100e",
+  "style": "braids",
+  "extra": "dress",
+  "outfit": [
+   [
+    "scarf",
+    "e07a3a"
+   ]
+  ]
+ },
+ "q6": {
+  "skin": "eec19c",
+  "shirt": "8f3a5a",
+  "pants": "3a3a44",
+  "shoe": "2a2320",
+  "hair": "7a2e2a",
+  "style": "messy",
+  "extra": "",
+  "outfit": [
+   [
+    "jacket",
+    "8a3a2a"
+   ]
+  ]
+ },
+ "q7": {
+  "skin": "d9a77d",
+  "shirt": "3a3a44",
+  "pants": "2d3a4a",
+  "shoe": "e8e8e8",
+  "hair": "3b2a1a",
+  "style": "sideshave",
+  "extra": "",
+  "outfit": [
+   [
+    "hoodie",
+    "6a6a76"
+   ]
+  ]
+ },
+ "q8": {
+  "skin": "f4cfae",
+  "shirt": "3a8fd0",
+  "pants": "4a4a58",
+  "shoe": "2a2320",
+  "hair": "2a5ca8",
+  "style": "sweep",
+  "extra": "",
+  "shirt_tex": "stripe",
+  "outfit": [
+   [
+    "jacket",
+    "f1eee6"
+   ]
+  ]
+ },
+ "q9": {
+  "skin": "e0aa80",
+  "shirt": "c4572e",
+  "pants": "3a3a46",
+  "shoe": "2a2320",
+  "hair": "6a4a2a",
+  "style": "short",
+  "extra": "",
+  "accessory": "beanie",
+  "acc_color": "d94a4a",
+  "shirt_tex": "stripe",
+  "outfit": [
+   [
+    "scarf",
+    "d94a4a"
+   ]
+  ]
+ },
+ "q10": {
+  "skin": "f3c7a0",
+  "shirt": "f2c14e",
+  "pants": "4a4a58",
+  "shoe": "2a2320",
+  "hair": "e8a0b8",
+  "style": "pigtails",
+  "extra": "",
+  "outfit": [
+   [
+    "overalls",
+    "3d5a80"
+   ]
+  ]
+ },
+ "q11": {
+  "skin": "6b4a35",
+  "shirt": "2f7a5a",
+  "pants": "2d2d36",
+  "shoe": "2a2320",
+  "hair": "1a120e",
+  "style": "dreads",
+  "extra": "",
+  "outfit": [
+   [
+    "jacket",
+    "3a3a3a"
+   ]
+  ]
+ },
+ "q12": {
+  "skin": "f0c8a0",
+  "shirt": "3a3a60",
+  "pants": "3a3a44",
+  "shoe": "2a2320",
+  "hair": "c9a05a",
+  "style": "curtains",
+  "extra": "",
+  "shirt_tex": "plaid",
+  "outfit": [
+   [
+    "scarf",
+    "8a2a2a"
+   ]
+  ]
+ },
+ "mom": {
+  "skin": "f2c4a0",
+  "shirt": "b9536b",
+  "pants": "3a3346",
+  "shoe": "2a2230",
+  "hair": "5a3220",
+  "style": "long",
+  "extra": "dress",
+  "outfit": [
+   [
+    "scarf",
+    "e9d6b0"
+   ]
+  ]
+ },
+ "dad": {
+  "skin": "e8b48c",
+  "shirt": "3d6b4f",
+  "pants": "3a3a40",
+  "shoe": "2a2320",
+  "hair": "2a1a12",
+  "style": "sidepart",
+  "extra": "",
+  "outfit": [
+   [
+    "jacket",
+    "5a4632"
+   ]
+  ]
+ },
+ "bro": {
+  "skin": "f0bf93",
+  "shirt": "e0a030",
+  "pants": "3a4a66",
+  "shoe": "2c2622",
+  "hair": "4a2a18",
+  "style": "curly",
+  "extra": "",
+  "outfit": [
+   [
+    "hoodie",
+    "d9572e"
+   ]
+  ]
+ },
+ "grey": {
+  "skin": "d9cfc6",
+  "shirt": "5b5f66",
+  "pants": "2a2c30",
+  "shoe": "1a1a1e",
+  "hair": "a8a8ac",
+  "style": "sidepart",
+  "extra": "coat",
+  "accessory": "tophat"
+ },
+ "gpa": {
+  "skin": "e6bf9e",
+  "shirt": "7a5a44",
+  "pants": "4a4a52",
+  "shoe": "2a2320",
+  "hair": "ececf0",
+  "style": "sidepart",
+  "extra": "vest"
+ },
+ "noah": {
+  "skin": "e8b48a",
+  "shirt": "2a8f8a",
+  "pants": "2f3a52",
+  "shoe": "f2f2f2",
+  "hair": "3a2414",
+  "style": "tousled",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "noah2": {
+  "skin": "e8b48a",
+  "shirt": "2a8f8a",
+  "pants": "2f3a52",
+  "shoe": "f2f2f2",
+  "hair": "3a2414",
+  "style": "tousled",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "girl2": {
+  "skin": "f3c7a0",
+  "shirt": "7b3fa8",
+  "pants": "2d2b3a",
+  "shoe": "2b2230",
+  "hair": "d8641f",
+  "style": "long",
+  "extra": "",
+  "outfit": [
+   [
+    "scarf",
+    "f2c14e"
+   ],
+   [
+    "boots",
+    "3a2a24"
+   ]
+  ]
+ },
+ "emma": {
+  "skin": "f2c9a0",
+  "shirt": "e8b030",
+  "pants": "3a4a7a",
+  "shoe": "f0f0f0",
+  "hair": "1a1210",
+  "style": "ponytail",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr1": {
+  "skin": "73503a",
+  "shirt": "7a3fa8",
+  "pants": "2a2a3a",
+  "shoe": "f0f0f0",
+  "hair": "1a120e",
+  "style": "afro",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr2": {
+  "skin": "6a4632",
+  "shirt": "2f8a4a",
+  "pants": "3a4a6a",
+  "shoe": "e84a3a",
+  "hair": "120c0a",
+  "style": "dreads",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr3": {
+  "skin": "b07a52",
+  "shirt": "c43a3a",
+  "pants": "2f3a52",
+  "shoe": "f2f2f2",
+  "hair": "2a1a12",
+  "style": "long",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr4": {
+  "skin": "ecc6a0",
+  "shirt": "3a6ac8",
+  "pants": "4a4a4a",
+  "shoe": "2a2a2a",
+  "hair": "8a5a32",
+  "style": "sidepart",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr5": {
+  "skin": "9a6a48",
+  "shirt": "e8882a",
+  "pants": "2a3a5a",
+  "shoe": "f0f0f0",
+  "hair": "15100e",
+  "style": "curly",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr6": {
+  "skin": "f0caa6",
+  "shirt": "2a9a9a",
+  "pants": "3a3050",
+  "shoe": "f2f2f2",
+  "hair": "9a6436",
+  "style": "bun",
+  "extra": "",
+  "shirt_tex": "cloth"
+ },
+ "cr7": {
+  "skin": "7a5640",
+  "shirt": "e8c030",
+  "pants": "2a2a3a",
+  "shoe": "5a3a2a",
+  "hair": "15100e",
+  "style": "braids",
+  "extra": "dress",
+  "shirt_tex": "cloth"
+ }
+}

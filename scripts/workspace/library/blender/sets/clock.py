@@ -1,0 +1,35 @@
+exec(compile(open(os.path.join(LIB,"blender","sets","town.py"),encoding="utf8").read(),"town.py","exec"),G)
+X=80
+fl=mat("tx_wood_floor",0x7a5236,.8); wl=mat("tx_plaster_room",0xcdb79a,.95); wd2=mat("tx_wood_room",0x5a3a26,.8)
+box(W,(X,-.25,0),(14,.5,14),fl,0)
+# back wall with window opening x X+1.7..X+5.3, y 3.4..7.0
+box(W,(X-2.65,4.5,-6.25),(8.7,9,.5),wl,0); box(W,(X+6.15,4.5,-6.25),(1.7,9,.5),wl,0)
+box(W,(X+3.5,1.7,-6.25),(3.6,3.4,.5),wl,0); box(W,(X+3.5,8.0,-6.25),(3.6,2.0,.5),wl,0)
+box(W,(X-7.25,4.5,0),(.5,9,14),wl,0); box(W,(X+7.25,4.5,0),(.5,9,14),wl,0); box(W,(X,9.25,0),(15,.5,14),wl,0)
+for z in(-4,0,4): box(W,(X,8.85,z),(14,.4,.45),wd2,.03)
+for q in(-1,1): box(W,(X+3.5+q*1.9,5.2,-6.0),(.25,4.0,.7),wd2,.02)
+box(W,(X+3.5,7.1,-6.0),(4.0,.25,.7),wd2,.02); box(W,(X+3.5,3.3,-5.8),(4.2,.25,1.0),wd2,.02)
+box(W,(X+6.95,2.7,2),(.15,5.4,2.6),mat("tx_wood_door",0x4a2e1e,.8),.03)
+sheet=mat("sheet",0xeee8dc,.8)
+box(W,(X-3,.9,-2),(4.4,1.0,7.2),wd2,.06); box(W,(X-3,1.6,-2),(4.0,.6,6.8),sheet,.12)
+box(W,(X-3,2.2,.4),(4.15,.5,3.6),mat("tx_plaid_blanket",0x3a5a8a,.85),.15)
+box(W,(X-3,2.15,-4.6),(2.8,.55,1.3),sheet,.2); box(W,(X-3,2.6,-5.75),(4.6,3.4,.35),wd2,.06)
+box(W,(X+.4,.9,-4.8),(1.4,1.8,1.4),wd2,.05)
+cyl(W,(X+.4,2.1,-4.8),.13,.6,mat("candlew",0xf1eee6,.6),0,"candle",12)
+ball(W,(X+.4,2.52,-4.8),(.09,.18,.09),mat("rflame",0xffb040,.5,0,4))
+# desk under window
+box(W,(X+3.5,1.75,-4.7),(3.6,.18,1.7),wd2,.03)
+for qx in(-1.6,1.6):
+    for qz in(-.65,.65): box(W,(X+3.5+qx,.85,-4.7+qz),(.16,1.7,.16),wd2,.02)
+box(W,(X+2.6,1.9,-4.6),(1.0,.08,.75),mat("paper",0xf4f0e6,.8),0)
+box(W,(X+2.5,.02,0),(5,.04,4),mat("tx_cloth_rug",0x3a4a7a,.9),0)
+box(W,(X+6.9,6.2,-3),(.6,.15,3),wd2,.02)
+for k,c in enumerate((0x8a3a32,0x3a6a8a,0xc9a05a,0x4a7a4a)): box(W,(X+6.85,6.7,-4+k*.45),(.4,.8,.35),mat("book%d"%k,c,.8),0)
+# clocks on walls (workshop feel)
+for k,(zz,yy,r) in enumerate(((-3.5,6.0,.55),(-1.5,6.6,.4),(.5,5.8,.65),(2.6,6.4,.45))):
+    g=cyl(W,(X-6.95,yy,zz),r,.12,mat("brass",0xc9a052,.35,1),.02,"wclock",24); g.rotation_euler=(0,math.pi/2,0)
+    g=cyl(W,(X-6.88,yy,zz),r*.85,.05,mat("clockface",0xf3ead2,.6),0,"wface",24); g.rotation_euler=(0,math.pi/2,0)
+# outside alley
+box(W,(X+3.5,-.25,-13),(18,.5,13),mat("tx_cobble_alley",0x9a958a,.9),0)
+house(X+3.5,-21.5,0,12,4.6,rf,False); house(X-8,-19,.35,8,4.2,rf2,True); house(X+15,-19,-.35,8,4.4,rf,True)
+lantern(X+9,-10.5); lantern(X-2,-10.5)

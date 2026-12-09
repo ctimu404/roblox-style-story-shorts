@@ -1,0 +1,242 @@
+{
+ "title": "The Lunch Lady's Notes",
+ "set": "suburb",
+ "characters": [
+  "q10",
+  "bro",
+  "mom",
+  "gpa",
+  "cr1",
+  "cr2",
+  "cr3",
+  "cr4",
+  "cr5",
+  "cr6",
+  "cr7"
+ ],
+ "duration": "auto",
+ "tail": 2.2,
+ "fps": 24,
+ "out_dir": "renders",
+ "voice": "mia",
+ "emphasis": [
+  "never",
+  "pudding",
+  "three",
+  "umbrella",
+  "inside",
+  "forty",
+  "scared",
+  "blank",
+  "empty",
+  "mine",
+  "wrote",
+  "monday",
+  "notes"
+ ],
+ "narration": [
+  {
+   "text": "In my school, the lunch lady hands every kid a note with their tray.",
+   "at": 0.3
+  },
+  {
+   "text": "And her notes are never wrong.",
+   "gap": 0.12
+  },
+  {
+   "text": "Ben's note said: Don't eat the pudding.",
+   "gap": 0.12
+  },
+  {
+   "text": "Ben ate the pudding.",
+   "gap": 0.12
+  },
+  {
+   "text": "He missed three days of school.",
+   "gap": 0.12
+  },
+  {
+   "text": "One kid got: Bring an umbrella.",
+   "gap": 0.12
+  },
+  {
+   "text": "It was sunny. Then it rained. Inside. Only on him.",
+   "gap": 0.12
+  },
+  {
+   "text": "Nobody has ever heard her talk. She just smiles.",
+   "gap": 0.12
+  },
+  {
+   "text": "Kids trade the notes like cards. A snow day note sold for forty bucks.",
+   "gap": 0.12
+  },
+  {
+   "text": "And the principal is too scared to open his.",
+   "gap": 0.12
+  },
+  {
+   "text": "My notes were always boring. Eat your corn. Tie your shoe.",
+   "gap": 0.12
+  },
+  {
+   "text": "Until Friday. My note was blank.",
+   "gap": 0.12
+  },
+  {
+   "text": "Just my name. Nothing else.",
+   "gap": 0.12
+  },
+  {
+   "text": "Bro. Blank means you're done. You're finished!",
+   "gap": 0.12,
+   "voice": "am_puck",
+   "cb": {
+    "ref": "leo",
+    "exag": 1.1,
+    "cfg": 0.35,
+    "seed": 6
+   }
+  },
+  {
+   "text": "So I did the only smart thing. I went to ask her myself.",
+   "gap": 0.12
+  },
+  {
+   "text": "But the kitchen was empty.",
+   "gap": 0.35
+  },
+  {
+   "text": "Just a desk, a pen, and a mountain of notes.",
+   "gap": 0.12
+  },
+  {
+   "text": "I picked one up.",
+   "gap": 0.12
+  },
+  {
+   "text": "The handwriting was mine.",
+   "gap": 0.12
+  },
+  {
+   "text": "Every note she ever gave out. I wrote.",
+   "gap": 0.12
+  },
+  {
+   "text": "And under the pen was one last note.",
+   "gap": 0.12
+  },
+  {
+   "text": "You start Monday.",
+   "gap": 0.35
+  },
+  {
+   "text": "So now I write the notes.",
+   "gap": 0.12
+  },
+  {
+   "text": "And Ben's says the same thing every day.",
+   "gap": 0.12
+  },
+  {
+   "text": "Don't. Eat. The pudding.",
+   "gap": 0.3,
+   "speed": 1.0
+  }
+ ],
+ "clips": [],
+ "remotion": {
+  "hook": {
+   "words": [
+    "HER NOTES ARE",
+    "NEVER WRONG"
+   ],
+   "accent": 1,
+   "endSeg": 2
+  },
+  "capTop": 1180,
+  "slams": [
+   [
+    4,
+    "THREE",
+    "#ff4a4a"
+   ],
+   [
+    6,
+    "INSIDE.",
+    "#5ad0ff"
+   ],
+   [
+    8,
+    "FORTY",
+    "#7dff6a"
+   ],
+   [
+    11,
+    "BLANK.",
+    "#ffffff"
+   ],
+   [
+    18,
+    "MINE.",
+    "#ff2a2a"
+   ],
+   [
+    19,
+    "WROTE.",
+    "#ff2a2a"
+   ],
+   [
+    21,
+    "MONDAY.",
+    "#ffc56e"
+   ]
+  ],
+  "cuts": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "shaky": [
+   [
+    15,
+    16,
+    0.25
+   ],
+   [
+    19,
+    20,
+    0.3
+   ]
+  ],
+  "rewind": null,
+  "end": null
+ },
+ "hair7": true,
+ "styles7": {
+  "bro": "wolf",
+  "gpa": "slick",
+  "cr4": "spiky"
+ }
+}

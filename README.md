@@ -35,7 +35,29 @@ Claude apps (claude.ai, desktop): download
 [the repo as a zip](https://github.com/ctimu404/roblox-style-story-shorts/archive/refs/heads/main.zip) and upload it
 in Settings under Skills.
 
-Update later with `npx skills update` or `git pull` in the skill folder. Then ask your agent something like
+Update later with `npx skills update` or `git pull` in the skill folder.
+
+## Run it: `/story-video`
+
+This repo is also a Claude Code plugin that adds one command on top of the skill. Install it:
+```
+/plugin install story-shorts --marketplace ctimu404/roblox-style-story-shorts
+```
+(On Claude Code before 2.1.275: `/plugin marketplace add ctimu404/roblox-style-story-shorts`, then
+`/plugin install story-shorts@roblox-style-story-shorts`.)
+
+Then:
+```
+/story-video a kid who can only speak in rhymes on exam day     # new story from an idea
+/story-video ideas                                              # pitch 3 ideas, you pick one
+/story-video lunch                                              # continue or re-render an existing story
+/story-video lunch --stills-only                                # stop after the stills check
+/story-video <idea> --no-char-voices                            # narrator only, much faster on CPU
+```
+The command finds your workspace, works out where a story stopped, and runs the skill's steps with two
+stops for your OK: after the script, and after the stills sheet. It never publishes anything by itself.
+
+Installed the skill only (no plugin)? Call it by name instead, for example `/roblox-style-story-shorts`, or just ask:
 *"Make a Roblox-style story short about a lunch-money mix-up"*.
 
 ## Quick start (render pipeline)

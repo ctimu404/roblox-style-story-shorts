@@ -1,0 +1,16 @@
+{
+  "name": "roblox-style-story-shorts",
+  "owner": { "name": "ctimu404" },
+  "metadata": {
+    "description": "Roblox-style 3D story Shorts: skill + /story-video command"
+  },
+  "plugins": [
+    {
+      "name": "story-shorts",
+      "source": "./",
+      "description": "Idea to finished vertical 3D story Short with one command: /story-video",
+      "version": "0.3.0",
+      "license": "MIT"
+    }
+  ]
+}

@@ -29,6 +29,46 @@ node library/render.mjs lunch still 2,9,18,30
 python tools/run_story.py lunch
 ```
 
+## Recommended add-ons for agents
+
+The skill runs with the software in `references/setup.md` alone. These add-ons are what we used to let an
+AI agent drive the whole process end to end. All are optional.
+
+### Required software (on the machine that renders)
+| Tool | Why |
+|---|---|
+| Blender 4.2+ | builds characters, hair and sets (`build.py`) |
+| Node.js 18+, three.js, puppeteer-core | draws the frames in headless Chrome |
+| Chrome or Edge | the renderer browser |
+| ffmpeg / ffprobe | audio mix, video encode, contact sheets |
+| Python 3.10+ with Kokoro (+ Chatterbox optional) | narrator and character voices |
+| Remotion (in `remotion/`) | hook title, captions, slams |
+
+### Connectors / MCP servers
+| Connector | What it adds | Needed? |
+|---|---|---|
+| **Blender MCP** ([Blender Lab](https://lab.blender.org/mcp-server/), also listed in the [Claude connector directory](https://claude.com/connectors/blender)) | lets the agent run Python in Blender and, through it, start the pipeline and read logs on the render machine | Recommended when the agent is not running on the render machine itself |
+| **Remote device / desktop link** (e.g. the Claude desktop app's linked computer) | copy files to and from the render machine, browser pane, computer use | Recommended for remote agents |
+| **GitHub** | keep your fork of this skill updated, open PRs with improvements | Optional |
+| **vidIQ** (or YouTube/TikTok analytics of your choice) | channel and Shorts analytics, upload drafts, publish (only after the owner approves) | Optional, publishing step |
+| **Metricool** (or another scheduler) | schedule posts to YouTube, TikTok and Instagram | Optional, publishing step |
+| **A browser tool** (built-in browser or Claude in Chrome) | YouTube Studio settings that have no API (language, category, made-for-kids) | Optional, publishing step |
+
+No connector is needed for sound effects: `fetch_sfx.py` uses the public Openverse API (CC0 only).
+
+### Other skills that pair well
+| Skill | Use |
+|---|---|
+| [Remotion agent skills](https://www.remotion.dev/docs/ai/skills) (`npx skills add remotion-dev/skills`): `remotion-best-practices`, `remotion-captions`, `remotion-render` | changing or extending the caption/hook composition in `remotion/` |
+| An ffmpeg skill (any "natural language to ffmpeg" skill) | custom mixes, previews, contact sheets, re-encodes |
+| A video-watching skill (frames + transcript from a video) | studying reference Shorts for the story formula and pacing |
+| A skill creator / skill evaluation skill | testing changes to this skill before you publish them |
+
+### Safety notes for agents
+- Never let the agent enter passwords or API tokens; the account owner signs in.
+- Uploading or publishing always waits for the owner's explicit approval.
+- Do not export or reuse Roblox catalog items (see `references/policies.md`).
+
 ## Strengths
 - **Free and local.** Open models (Kokoro Apache-2.0, Chatterbox MIT), Blender, three.js. No paid API, no upload of your scripts.
 - **One command per video**, cached voices, reproducible scenes (seeded randomness).

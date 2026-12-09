@@ -93,6 +93,13 @@ When the pipeline runs on the user's computer through a remote bridge:
   with short calls. Do not hold one call open for minutes.
 - Chatterbox and Remotion together can run out of memory; run them one after the other.
 
+## Helpful connectors and skills
+
+Optional, see README "Recommended add-ons": a Blender MCP connector and a remote-device link to drive a
+render machine you are not running on; Remotion's agent skills for editing `remotion/`; an ffmpeg skill;
+a video-watching skill for studying reference Shorts; analytics/scheduling connectors (e.g. vidIQ,
+Metricool) and a browser tool for the publishing step. Publishing always waits for the owner's approval.
+
 ## Reference files
 
 | File | Read when |

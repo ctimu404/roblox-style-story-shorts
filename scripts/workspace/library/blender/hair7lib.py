@@ -14,9 +14,9 @@ def hair_mat(name, rgb, shine=.22, tip_rgb=None):
     base = np.array(rgb)
     tipc = np.array(tip_rgb if tip_rgb else rgb)
     mixv = np.clip((v - .45) / .5, 0, 1) ** 1.3
-    root = .35 + .65 * np.clip(v / .45, 0, 1) ** .9            # dark roots / inner layers
+    root = .62 + .38 * np.clip(v / .35, 0, 1) ** .8            # v8: softer roots (v7 .35 read as black blobs)
     tip = 1 + .25 * np.clip((v - .65) / .35, 0, 1)             # lighter tips
-    band = np.exp(-((v[:, None] - .28 - .02 * np.sin(2 * np.pi * 3 * u[None, :])) / .045) ** 2)
+    band = np.exp(-((v[:, None] - .26 - .015 * np.sin(2 * np.pi * 3 * u[None, :])) / .032) ** 2) + .35 * np.exp(-((v[:, None] - .6) / .05) ** 2)   # v8: anime highlight ring + faint lower band
     lum = (root * tip)[:, None] * (1 + .1 * st[None, :])
     colv = base[None, :] * (1 - mixv[:, None]) + tipc[None, :] * mixv[:, None]
     rgbimg = colv[:, None, :] * lum[..., None] + band[..., None] * shine * (.35 + .65 * colv[:, None, :]) * (.8 + .2 * st[None, :, None])
@@ -24,7 +24,7 @@ def hair_mat(name, rgb, shine=.22, tip_rgb=None):
     img.pixels.foreach_set(px.ravel()); img.pack()
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = .5
+    b.inputs["Roughness"].default_value = .4
     return m
 
 # ---------------------------------------------------------------- hair builder
@@ -50,7 +50,7 @@ class Hair:
         if n.dot(d) < 0: n = -n
         n = (n * .6 + d * .4).normalized()          # soften cube-face normals around the rounded edges
         return loc + n * off, n
-    def lock(s, pts, normals, w, t, u0=None):
+    def lock(s, pts, normals, w, t, u0=None, v0=0.):
         """ribbon lock along pts; rounded section; flat underside; pointed tip"""
         u0 = s.R.random() if u0 is None else u0
         N, R = len(pts), 8; b0 = len(s.V)
@@ -58,14 +58,14 @@ class Hair:
             q = i / (N - 1)
             tg = (pts[min(i + 1, N - 1)] - pts[max(i - 1, 0)]).normalized()
             side = tg.cross(n).normalized()
-            prof = (1 - q) ** .7 * (1 + .25 * math.sin(math.pi * min(1, q * 1.7)))
-            ww, tt = w * prof / 2, t * prof / 2
+            prof = (1 - q ** 2.2) ** .6 * (1 + .15 * math.sin(math.pi * min(1, q * 1.7)))   # v8: stays wide, rounded tip (v7 tapered to comb teeth)
+            ww, tt = w * prof / 2, t * 1.3 * prof / 2
             for j in range(R + 1):
                 a = math.pi * 2 * j / R
                 k = tt * (math.sin(a) if math.sin(a) > 0 else .3 * math.sin(a))
                 s.V.append(p + side * ww * math.cos(a) + n * k)
-                s.UV.append((u0 + j / R * .25 * w, q))
-        tip = len(s.V); s.V.append(pts[-1] + (pts[-1] - pts[-2]) * .4); s.UV.append((u0, 1))
+                s.UV.append((u0 + j / R * .25 * w, v0 + (1 - v0) * q))
+        tip = len(s.V); s.V.append(pts[-1] + (pts[-1] - pts[-2]) * .12); s.UV.append((u0, 1))
         for i in range(N - 1):
             for j in range(R):
                 a = b0 + i * (R + 1) + j; s.Fc.append((a, a + 1, a + R + 2, a + R + 1))
@@ -227,9 +227,9 @@ def style_long(h):
             if f > .8: continue
             hang = (1.1 + 1.1 * (1 - f)) * R(.85, 1.05)
             h.surf_lock(th, R(.05, .3), th + R(-.06, .06), 2.15 if f < .5 else 1.9, off, R(.3, .4), .1, hang=hang * .8)
-    for i in range(15):                                     # blunt bangs
-        th = -.62 + i * .089
-        h.surf_lock(th * .4, .3, th, R(1.24, 1.3), .07, R(.16, .2), .08, bulge=.03)
+    for i in range(10):                                     # blunt bangs (v8: 10 chunky locks)
+        th = -.62 + i * .134
+        h.surf_lock(th * .4, .3, th, R(1.24, 1.3), .07, R(.26, .3), .09, bulge=.03)
 
 def style_pony(h):
     R = h.R.uniform
@@ -239,9 +239,9 @@ def style_pony(h):
         th = -math.pi + 2 * math.pi * i / 48
         f = front_w(th)
         h.surf_lock(th, 1.0 if f > .7 else min(R(1.3, 1.9), hl_default(th) - .1), math.pi + R(-.12, .12), 1.55, .05, R(.32, .4), .1, bulge=.05)
-    for i in range(9):                                      # short side-swept bangs
-        th = -.5 + i * .11
-        h.surf_lock(th * .3, .35, th + .2, R(1.2, 1.3), .075, .2, .08)
+    for i in range(7):                                      # short side-swept bangs
+        th = -.5 + i * .15
+        h.surf_lock(th * .3, .35, th + .2, R(1.2, 1.3), .075, .28, .09)
     tie, tn = h.surf(math.pi, 1.5, .1)
     out = Vector((tn.x, tn.y, 0)).normalized()
     for i in range(14):                                     # the ponytail itself
@@ -249,7 +249,7 @@ def style_pony(h):
         side = out.cross(Vector((0, 0, 1))).normalized()
         sp = tie + side * .09 * math.cos(a) + Vector((0, 0, .09 * math.sin(a)))
         pts = [sp + out * .25 * q + Vector((0, 0, -1.5 * q * q)) + side * .12 * math.cos(a) * q for q in [k / 9 for k in range(10)]]
-        h.lock(pts, [out] * len(pts), R(.22, .3), .1)
+        h.lock(pts, [out] * len(pts), R(.26, .32), .1, v0=.35)
 
 
 def style_wolf(h):
@@ -266,7 +266,7 @@ def style_wolf(h):
             if f > .8:      # wispy fringe, uneven, gaps, a few long strands over the eyes
                 ph1 = R(1.22, 1.42) if h.R.random() < .25 else R(1.1, 1.3)
                 th1 = th + R(-.12, .12)
-                h.surf_lock(th, ph0, th1, ph1, off, R(.13, .24), .06, bulge=puff * .6, flick=0)
+                h.surf_lock(th, ph0, th1, ph1, off, R(.2, .3), .07, bulge=puff * .6, flick=0)
             else:
                 ph1 = min(hl_default(th) + R(.0, .25), 2.15)
                 th1 = th + R(-.3, .3)
@@ -310,7 +310,7 @@ def style_afro(h):
         d.normalize()
         if d.dot(h.F) > .45 and d.z < .55: continue            # keep the face clear
         rr = .82 + .14 * max(0, d.z) + R(-.04, .04)
-        h.blob(h.c + Vector((0, 0, .1)) + d * rr, R(.1, .14), v=R(.4, .95))
+        h.blob(h.c + Vector((0, 0, .1)) + d * rr, R(.1, .14), v=R(.45, .8))
 def style_puffs(h):
     R = h.R.uniform
     h.cap(lambda th: 1.0 * front_w(th) ** 2 + 2.1 * (1 - front_w(th)) ** 1.2, .03)
@@ -365,8 +365,8 @@ def style_twintails(h):
         th = -math.pi + 2 * math.pi * i / 40
         tgt = math.pi / 2 * (1 if math.sin(th) >= 0 else -1) * 1.15
         h.surf_lock(th, min(hl_default(th) - .1, 1.9) if front_w(th) < .8 else .4, tgt, .75, .05, R(.3, .38), .09, bulge=.03)
-    for i in range(11):
-        th = -.55 + i * .1; h.surf_lock(th * .4, .35, th, R(1.2, 1.3), .07, .18, .07)
+    for i in range(8):
+        th = -.55 + i * .14; h.surf_lock(th * .4, .35, th, R(1.2, 1.3), .07, .27, .09)
     for side in (-1, 1):
         tie, tn = h.surf(side * math.pi / 2 * 1.15, .75, .045)
         out = Vector((tn.x, tn.y, 0)).normalized()
@@ -374,7 +374,8 @@ def style_twintails(h):
             a = 2 * math.pi * i / 12
             st = tie + Vector((0, 0, .06 * math.sin(a))) + h.F * .06 * math.cos(a) - out * .03
             pts, nrm = h.hang(st, out, R(1.4, 1.8), sway=.08)
-            h.lock(pts, nrm, R(.2, .26), .08)
+            h.lock(pts, nrm, R(.24, .3), .09, v0=.35)
+        h.blob(tie - out * .01, .13, (1, 1, .8), v=.35)
 def style_bob(h):
     R = h.R.uniform; h.vol = .08
     h.cap(lambda th: 1.0 * front_w(th) ** 2 + 2.1 * (1 - front_w(th)) ** 1.2, .035)
@@ -383,8 +384,8 @@ def style_bob(h):
             th = R(-math.pi, math.pi); f = front_w(th)
             if f > .8: continue
             h.surf_lock(th, R(.05, .3), th + R(-.05, .05), 2.25 - .25 * f, off, R(.3, .4), .1, bulge=.08, flick=-.03)
-    for i in range(16):
-        th = -.62 + i * .085; h.surf_lock(th * .4, .3, th, R(1.2, 1.26), .07, .17, .08, bulge=.04)
+    for i in range(11):
+        th = -.62 + i * .124; h.surf_lock(th * .4, .3, th, R(1.2, 1.26), .07, .26, .09, bulge=.04)
 def style_braids(h):
     style_long(h)
     for side in (-1, 1):
@@ -421,11 +422,11 @@ def style_mohawk(h):
 def style_slick(h):
     R = h.R.uniform; h.vol = .02; h.maxoff = .1
     h.cap(hl_default, .035)
-    for li, (off, cnt) in enumerate([(.045, 44), (.065, 40)]):
+    for li, (off, cnt) in enumerate([(.045, 30), (.065, 26)]):
         for i in range(cnt):
             th = R(-math.pi, math.pi); f = front_w(th)
             st = .95 if f > .7 else R(.4, 1.0)
-            h.surf_lock(th * (1 if f < .7 else .6), st, math.pi + R(-.5, .5) * (1 - f), min(hl_default(math.pi), 2.0), off, R(.3, .4), .08, bulge=.02)
+            h.surf_lock(th * (1 if f < .7 else .6), st, math.pi + R(-.5, .5) * (1 - f), min(hl_default(math.pi), 2.0), off, R(.42, .55), .1, bulge=.01)
 def style_manbun(h):
     style_bun(h)
 def style_elf(h):
@@ -484,7 +485,8 @@ def hair7(hd, n, col, style, tip=None):
     h = Hair(rig, seed=sum(map(ord, n)) + len(style))
     fn(h)
     base = _hex(col) if col is not None else dcol
-    o = h.build(n + "h7", hair_mat(n + "h7m", base, shine=.3, tip_rgb=(_hex(tip) if tip else dtip)))
+    if max(base) < .25: base = tuple(c * .5 + .2 for c in base)      # v8: texture values are sRGB; near-black reads as a flat blob, lift to dark brown-grey
+    o = h.build(n + "h7", hair_mat(n + "h7m", base, shine=.5, tip_rgb=(_hex(tip) if tip else dtip)))
     for ob in [o] + h.objs:
         mw = ob.matrix_world.copy(); ob.parent = hd; ob.matrix_parent_inverse = hd.matrix_world.inverted()
     return o

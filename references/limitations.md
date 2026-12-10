@@ -42,3 +42,7 @@ Be honest with the user about these. Do not promise what the pipeline cannot do 
 5. Lip sync from Kokoro phoneme timings (visemes on the face texture).
 6. One render pass: draw titles only in Remotion.
 7. A tiny smoke-test story and a CI job that builds it on Linux.
+- `story_head.js` builds phones for `cr1`, `cr3`, `cr4`, `cr5`, `cr6`, `cr7` and `bro` when the scene starts, so it
+  stops with "missing <id>_shR" if one of them is not in `characters`. Either list them, or start `init` with a
+  tolerant `N` as `stories/colors/upd.js` does:
+  `if(!S){init({...api,N:id=>{try{return api.N(id)}catch(e){return new api.THREE.Group()}}})}`.

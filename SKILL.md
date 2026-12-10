@@ -45,7 +45,7 @@ Make a task list with these steps; do not skip the checks.
 1. **Idea and script** — follow `references/story-formula.md`. One rule sentence as the title,
    3+ funny world details, crisis, clever use of the rule, twist, punchline. 60–110 s, 230–290 wpm.
    Each sentence = one narration segment = one shot. Show the user the script before building.
-2. **story.json** — copy `stories/lunch/story.json`. Fill `title`, `set`, `characters`, `narration`
+2. **story.json** — copy `stories/lunch/story.json` (or `stories/colors/story.json`, a street story with colour-changing houses). Fill `title`, `set`, `characters`, `narration`
    (with `gap`, `speed`, `cb` for character lines), `emphasis`, `styles7`, and the `remotion` block.
    Field reference: `references/story-json.md`.
 3. **Voices only first** — `python library/make_video.py <id> --voice-only` writes `timeline.json`
@@ -81,7 +81,8 @@ Make a task list with these steps; do not skip the checks.
 - Remotion adds: hook title over the first segments, word-by-word captions (max 3 words / 17 chars),
   center "slam" words, cut flashes, shake, light-blue color for dialogue lines (`cb` or `dlg`).
   Keep the 300 px top / 350 px bottom safe zones. See `references/remotion-captions.md`.
-- Narrator: Kokoro (fast, Apache-2.0). Character lines: Chatterbox (`cb` field; slow on CPU, 2–4 min a line).
+- Narrator: Kokoro (fast, Apache-2.0), presets in `voice.json`: `default` = `am_adam`, `mia` = `af_heart`, both
+  sped up x1.2 and pitched +3 semitones after Kokoro. Character lines: Chatterbox (`cb` field; slow on CPU, 2–4 min a line).
 - Music bed and effects are code in `stories/<id>/sfx.mjs`; real CC0 effects come from Openverse with
   `python library/fetch_sfx.py <id> --list` then `--force`. See `references/audio.md`.
 

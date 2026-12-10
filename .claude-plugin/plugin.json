@@ -1,6 +1,6 @@
 {
   "name": "story-shorts",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Turn a one-line idea into a finished vertical Roblox-style 3D story Short. Adds the /story-video command on top of the roblox-style-story-shorts skill.",
   "author": { "name": "ctimu404" },
   "homepage": "https://github.com/ctimu404/roblox-style-story-shorts",

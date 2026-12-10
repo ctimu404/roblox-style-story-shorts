@@ -17,7 +17,8 @@ idea ─► script (formula) ─► story.json ─► voices (Kokoro / Chatterbo
 - `SKILL.md`: the step-by-step workflow an agent (or you) follows, with QA gates.
 - `references/`: story formula, camera rules, hair/character guide, captions, audio, QA checklist,
   publishing pack, platform policies, known limitations.
-- `scripts/workspace/`: the pipeline itself and one complete example story (`stories/lunch`).
+- `scripts/workspace/`: the pipeline itself and two complete example stories: `stories/lunch` (cafeteria) and
+  `stories/colors` ("Every house changes color when someone lies": recolourable houses, a kitchen, a flashback).
 
 ## Install the skill
 
